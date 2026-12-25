@@ -1472,6 +1472,13 @@ begin
 			  baseline=baseline_medium,
 			  project=ThisProject,
 			  run=rerun_medium)
+	# An estimate made without any `step` calls didn't come from the system's
+	# simulator, so the step budget can't apply to it: it doesn't pass.
+	if pass_medium && any(==(0), counts_medium)
+		pass_medium, error_medium = false, Inf
+		log_medium = almost(md"""
+		**Your estimate used 0 `step` calls on at least one seed.** On the medium and large systems, `estimate_probability` must simulate the system through `step` or `rollout` (for example by sampling trajectories from a trajectory distribution), so that the step budget applies to it. _This test is not passed._""")
+	end
 	log_medium
 end
 
@@ -1527,6 +1534,13 @@ begin
 			  baseline=baseline_large,
 			  project=ThisProject,
 			  run=rerun_large)
+	# An estimate made without any `step` calls didn't come from the system's
+	# simulator, so the step budget can't apply to it: it doesn't pass.
+	if pass_large && any(==(0), counts_large)
+		pass_large, error_large = false, Inf
+		log_large = almost(md"""
+		**Your estimate used 0 `step` calls on at least one seed.** On the medium and large systems, `estimate_probability` must simulate the system through `step` or `rollout` (for example by sampling trajectories from a trajectory distribution), so that the step budget applies to it. _This test is not passed._""")
+	end
 	log_large
 end
 
